@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     public GameObject player;
     public Vector2 startPos;
     public TextMeshProUGUI timeText;
+    public int time;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,7 +22,8 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        timeText.text = "" +Time.deltaTime;
+        time += Mathf.FloorToInt(Time.deltaTime);
+        timeText.text = "" + time;
     }
 
     public void Respawn()
